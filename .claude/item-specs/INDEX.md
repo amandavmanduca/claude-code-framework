@@ -8,9 +8,6 @@ Ao **concluir** um item: mover para `done/` e atualizar tabela abaixo. Ao **desc
 
 | ID | Arquivo | Fase | Wave |
 |----|---------|------|------|
-| CE9 | [CE9.md](CE9.md) | Fase 1 | Wave 1 |
-| CE7 | [CE7.md](CE7.md) | Fase 1 | Wave 1 |
-| SW8 | [SW8.md](SW8.md) | Fase 1 | Wave 1 |
 | AU5 | [AU5.md](AU5.md) | Fase 2 | Wave 3 |
 | DX01 | [DX01.md](DX01.md) | Fase 3 | Wave 4 |
 | MO8 | [MO8.md](MO8.md) | Fase 4 | Wave 4 |
@@ -20,6 +17,9 @@ Ao **concluir** um item: mover para `done/` e atualizar tabela abaixo. Ao **desc
 
 | ID | Arquivo | Versão |
 |----|---------|--------|
+| SW8 | [done/SW8.md](done/SW8.md) | v2.52.0 — 2026-05-20 |
+| CE9 | [done/CE9.md](done/CE9.md) | v2.52.0 — 2026-05-20 |
+| CE7 | [done/CE7.md](done/CE7.md) | v2.52.0 — 2026-05-20 |
 | OP5 | [done/OP5.md](done/OP5.md) | v2.50.0 — 2026-05-13 |
 | OP4 | [done/OP4.md](done/OP4.md) | v2.50.0 — 2026-05-13 |
 | TQ10 | [done/TQ10.md](done/TQ10.md) | v2.50.0 — 2026-05-13 |
