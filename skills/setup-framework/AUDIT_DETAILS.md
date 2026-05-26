@@ -56,7 +56,26 @@ Para cada skill core em `[spec-driven, research, definition-of-done, testing, co
 
 1. **Arquivo existe** em `.claude/skills/{nome}/README.md` ou `SKILL.md`? → 🔴 para core, 🟡 para condicionais
 2. **Framework-tag** presente? → 🟡 se nao
-2b. **Frontmatter com `user_invocable`?** Apenas para `README.md` (nao-SKILL.md): o campo `user_invocable: false` esta presente no frontmatter? → 🟡 se nao (auto-fixavel: adicionar linha `user_invocable: false` apos `default-required:` no frontmatter)
+2b. **Frontmatter presente?** Verificar que o arquivo comeca com bloco YAML contendo `name`, `description` e `user_invocable` (valor depende do tipo: `false` para `README.md`, `true` para `SKILL.md`).
+    → 🟡 se ausente. Auto-fixavel: inserir frontmatter canonico do template source no topo do arquivo.
+    Exemplos esperados:
+    ```yaml
+    # README.md (skill de referencia)
+    ---
+    name: spec-driven
+    description: Fluxo obrigatorio para implementacao guiada por specs...
+    user_invocable: false
+    ---
+    ```
+    ```yaml
+    # SKILL.md (slash command)
+    ---
+    name: spec-creator
+    description: Cria uma nova spec a partir do template...
+    user_invocable: true
+    ---
+    ```
+    Para cada skill sem frontmatter: usar o `name` e `description` do template correspondente em `skills/{nome}/README.md` (ou `SKILL.md`) do framework source.
 3. **Secao "Regras"** presente? → 🟡 se nao
 4. **Referenciada no CLAUDE.md** na secao "Skills"? → 🟠 se nao
 
