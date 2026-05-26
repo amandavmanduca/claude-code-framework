@@ -316,29 +316,27 @@ Ao criar um novo agent, seguir este checklist:
 
 ## Padrao para criar skills
 
-Skills de referencia (`README.md`) e slash commands (`SKILL.md`) diferem em como sao invocados:
-
-| | Skill de referencia | Slash command |
-|---|---|---|
-| Arquivo | `README.md` | `SKILL.md` |
-| Frontmatter obrigatorio | sim | sim |
-| Campos obrigatorios | `name`, `description`, `user_invocable: false` | `name`, `description`, `user_invocable: true` |
-| Campos opcionais | `trigger`, `default-required` | `trigger`, `default-required` |
-| Invocacao | Claude consulta automaticamente por contexto | Usuario digita `/nome` |
-| Uso | Checklist de dominio consultado pelo Claude | Automacao de processo iniciada pelo usuario |
-
-O frontmatter e obrigatorio em qualquer skill. Os campos `name` e `description` sao sempre obrigatorios — `description` e o que o Claude Code usa para indexacao e para decidir qual skill e relevante ao contexto da sessao. O `user_invocable` e obrigatorio e varia por tipo: `false` para skills de referencia (consultadas automaticamente), `true` para slash commands (invocados pelo usuario). Os demais campos (`trigger`, `default-required`) sao opcionais e usados pelo `gen-registry.sh` para gerar a tabela de skills no CLAUDE.md do projeto.
-
-Ao criar uma nova skill de referencia, seguir este checklist:
+Ao criar uma nova skill, seguir este checklist:
 
 1. **Arquivo:** `README.md` dentro do diretorio da skill (`skills/{nome}/README.md`)
-2. **Frontmatter:** incluir bloco com `name`, `description`, `user_invocable: false` (obrigatorios); logo apos, `<!-- framework-tag: vX.Y.Z framework-file: skills/{nome}/README.md -->`
-3. **Secoes obrigatorias:** "Quando usar", "Quando NAO usar", "Checklist" (com checkboxes), "Regras"
-4. **Exemplos concretos** antes dos placeholders (regra 9)
-5. **Dependencias:** se a skill depende de outra, documentar no topo (ex: "Rodar apos code-quality")
-6. **Sincronizar** source + template (regra 1)
-7. **MANIFEST** com entrada completa (regra 2)
-8. **CLAUDE.template.md** — adicionar a skill ao mapeamento na secao "Skills"
+2. **Frontmatter obrigatorio:** skills `README.md` devem comecar com frontmatter YAML para que o Claude Code indexe e saiba quando invocar automaticamente:
+   ```yaml
+   ---
+   name: nome-da-skill
+   description: O que a skill faz e quando e relevante (1-2 frases).
+   user_invocable: false
+   ---
+   ```
+   - `user_invocable: false` — skill consultada pelo Claude por contexto, nao pelo usuario via comando
+   - `user_invocable: true` — reservado para `SKILL.md` (slash commands invocados pelo usuario)
+   - O framework-tag fica na **primeira linha apos o `---` de fechamento** (nao linha 1)
+3. **Header:** logo apos o frontmatter, incluir `<!-- framework-tag: vX.Y.Z framework-file: skills/{nome}/README.md -->`
+4. **Secoes obrigatorias:** "Quando usar", "Quando NAO usar", "Checklist" (com checkboxes), "Regras"
+5. **Exemplos concretos** antes dos placeholders (regra 9)
+6. **Dependencias:** se a skill depende de outra, documentar no topo (ex: "Rodar apos code-quality")
+7. **Sincronizar** source + template (regra 1)
+8. **MANIFEST** com entrada completa (regra 2)
+9. **CLAUDE.template.md** — adicionar a skill ao mapeamento na secao "Skills"
 
 ## Gestao do BACKLOG.md
 
