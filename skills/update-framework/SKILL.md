@@ -414,6 +414,19 @@ Informar ao usuário: "Migrations aplicadas: {lista de copiadas}. Migrations rem
 
 Apos aplicar TODOS os merges structural, comparar cada arquivo resultante com seu backup em `.claude/.update-backup/{tag}/{path}`. Se conteudo customizado (libs reais, paths reais) foi substituido por generico — restaurar backup imediatamente e tentar merge conservador.
 
+### 3.5b Verificacao e correcao de frontmatter em skills
+
+Para cada arquivo em `.claude/skills/` (tanto `README.md` quanto `SKILL.md`):
+
+1. **Verificar se o arquivo comeca com bloco YAML** (`---` na linha 1)
+2. **Se frontmatter ausente ou incompleto** (falta `name`, `description` ou `user_invocable`):
+   - Obter `name` e `description` do template correspondente em `skills/{nome}/README.md` (ou `SKILL.md`) do framework source
+   - `user_invocable`: `false` para `README.md`, `true` para `SKILL.md`
+   - **Se frontmatter ausente:** inserir bloco completo no topo do arquivo, antes do conteudo existente (o framework-tag existente passa a ser a primeira linha apos o `---` de fechamento)
+   - **Se frontmatter incompleto:** adicionar apenas os campos faltantes dentro do bloco existente
+3. **Aplicar automaticamente** (sem pedir confirmacao — e correcao de infra, nao de conteudo do usuario)
+4. Ao final, reportar: "Adicionado/corrigido frontmatter em {F} skills: {lista}" (⚪ info se F=0)
+
 ### 3.6 Remover obsoletos
 
 1. Confirmar com o usuario antes de cada remocao
