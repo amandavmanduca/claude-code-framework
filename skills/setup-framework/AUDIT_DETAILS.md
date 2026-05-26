@@ -76,6 +76,8 @@ Para cada skill core em `[spec-driven, research, definition-of-done, testing, co
     ---
     ```
     Para cada skill sem frontmatter: usar o `name` e `description` do template correspondente em `skills/{nome}/README.md` (ou `SKILL.md`) do framework source.
+    Para cada skill com frontmatter incompleto (ex: tem `name`/`description` mas falta `user_invocable`): adicionar apenas o campo ausente.
+    No relatorio, listar: "Adicionar frontmatter a {F} skills sem `name`/`description`/`user_invocable`: {lista de skills}".
 3. **Secao "Regras"** presente? → 🟡 se nao
 4. **Referenciada no CLAUDE.md** na secao "Skills"? → 🟠 se nao
 
