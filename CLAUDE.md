@@ -316,10 +316,21 @@ Ao criar um novo agent, seguir este checklist:
 
 ## Padrao para criar skills
 
-Ao criar uma nova skill, seguir este checklist:
+Skills de referencia (`README.md`) e slash commands (`SKILL.md`) diferem em como sao invocados:
+
+| | Skill de referencia | Slash command |
+|---|---|---|
+| Arquivo | `README.md` | `SKILL.md` |
+| Frontmatter obrigatorio | `name`, `description`, `trigger`, `default-required`, `user_invocable: false` | `name`, `description`, `trigger`, `default-required`, `user_invocable: true` |
+| Invocacao | Claude consulta automaticamente por contexto | Usuario digita `/nome` |
+| Uso | Checklist de dominio consultado pelo Claude | Automacao de processo iniciada pelo usuario |
+
+O campo `description` e o que o Claude Code usa para indexacao e para decidir qual skill e relevante ao contexto da sessao. Sem ele, o Claude precisa parsear o arquivo inteiro para inferir a relevancia.
+
+Ao criar uma nova skill de referencia, seguir este checklist:
 
 1. **Arquivo:** `README.md` dentro do diretorio da skill (`skills/{nome}/README.md`)
-2. **Header:** incluir `<!-- framework-tag: vX.Y.Z framework-file: skills/{nome}/README.md -->`
+2. **Frontmatter:** incluir bloco com `name`, `description`, `trigger`, `default-required`, `user_invocable: false`; logo apos, `<!-- framework-tag: vX.Y.Z framework-file: skills/{nome}/README.md -->`
 3. **Secoes obrigatorias:** "Quando usar", "Quando NAO usar", "Checklist" (com checkboxes), "Regras"
 4. **Exemplos concretos** antes dos placeholders (regra 9)
 5. **Dependencias:** se a skill depende de outra, documentar no topo (ex: "Rodar apos code-quality")

@@ -3,6 +3,7 @@ name: seo-performance
 description: SEO, Core Web Vitals, meta tags
 trigger: Vai mexer em página pública?
 default-required: recommended
+user_invocable: false
 ---
 <!-- framework-tag: v2.52.0 framework-file: skills/seo-performance/README.md -->
 # Skill: SEO & Performance

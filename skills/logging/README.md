@@ -3,6 +3,7 @@ name: logging
 description: Padroes de logs estruturados e error handling
 trigger: Vai adicionar log ou try/catch?
 default-required: recommended
+user_invocable: false
 ---
 <!-- framework-tag: v2.52.0 framework-file: skills/logging/README.md -->
 # Skill: Logging & Error Handling — {NOME_DO_PROJETO}

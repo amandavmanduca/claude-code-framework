@@ -56,6 +56,7 @@ Para cada skill core em `[spec-driven, research, definition-of-done, testing, co
 
 1. **Arquivo existe** em `.claude/skills/{nome}/README.md` ou `SKILL.md`? → 🔴 para core, 🟡 para condicionais
 2. **Framework-tag** presente? → 🟡 se nao
+2b. **Frontmatter com `user_invocable`?** Apenas para `README.md` (nao-SKILL.md): o campo `user_invocable: false` esta presente no frontmatter? → 🟡 se nao (auto-fixavel: adicionar linha `user_invocable: false` apos `default-required:` no frontmatter)
 3. **Secao "Regras"** presente? → 🟡 se nao
 4. **Referenciada no CLAUDE.md** na secao "Skills"? → 🟠 se nao
 

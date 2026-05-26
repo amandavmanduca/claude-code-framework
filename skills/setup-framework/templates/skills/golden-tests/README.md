@@ -3,6 +3,7 @@ name: golden-tests
 description: Snapshot/golden tests para fluxos críticos
 trigger: Vai escrever golden/snapshot tests?
 default-required: recommended
+user_invocable: false
 ---
 <!-- framework-tag: v2.52.0 framework-file: skills/golden-tests/README.md -->
 # Skill: Golden Tests (Snapshot Testing)

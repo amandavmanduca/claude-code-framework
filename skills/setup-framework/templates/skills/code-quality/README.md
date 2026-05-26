@@ -3,6 +3,7 @@ name: code-quality
 description: Duplicacao, complexidade, dead code e inconsistencia
 trigger: Vai refatorar ou criar módulo novo?
 default-required: recommended
+user_invocable: false
 ---
 <!-- framework-tag: v2.52.0 framework-file: skills/code-quality/README.md -->
 # Skill: Code Quality — {NOME_DO_PROJETO}

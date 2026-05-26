@@ -125,6 +125,9 @@ Nem tudo no framework é para o Claude. Alguns artefatos são para humanos, algu
     │   ├── setup-framework/SKILL.md     # /setup-framework (wizard)
     │   ├── update-framework/SKILL.md    # /update-framework
     │   └── ...                          # + 8 slash commands (ver tabela)
+    │
+    │   # README.md (user_invocable: false) — Claude consulta automaticamente por contexto
+    │   # SKILL.md  (user_invocable: true)  — usuário invoca com /nome
     ├── prds/                    # PRDs (opcional)
     │   └── PRD_TEMPLATE.md      # Template de PRD
     ├── bugs/                    # Bug reports (opcional)

@@ -3,6 +3,7 @@ name: execution-plan
 description: Plano escrito decompondo em waves de execucao
 trigger: Item médio+ (3+ arquivos, 1h+)?
 default-required: always
+user_invocable: false
 ---
 <!-- framework-tag: v2.52.0 framework-file: skills/execution-plan/README.md -->
 
