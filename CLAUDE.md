@@ -321,16 +321,18 @@ Skills de referencia (`README.md`) e slash commands (`SKILL.md`) diferem em como
 | | Skill de referencia | Slash command |
 |---|---|---|
 | Arquivo | `README.md` | `SKILL.md` |
-| Frontmatter obrigatorio | `name`, `description`, `trigger`, `default-required`, `user_invocable: false` | `name`, `description`, `trigger`, `default-required`, `user_invocable: true` |
+| Frontmatter obrigatorio | sim | sim |
+| Campos obrigatorios | `name`, `description`, `user_invocable: false` | `name`, `description`, `user_invocable: true` |
+| Campos opcionais | `trigger`, `default-required` | `trigger`, `default-required` |
 | Invocacao | Claude consulta automaticamente por contexto | Usuario digita `/nome` |
 | Uso | Checklist de dominio consultado pelo Claude | Automacao de processo iniciada pelo usuario |
 
-O campo `description` e o que o Claude Code usa para indexacao e para decidir qual skill e relevante ao contexto da sessao. Sem ele, o Claude precisa parsear o arquivo inteiro para inferir a relevancia.
+O frontmatter e obrigatorio em qualquer skill. Os campos `name` e `description` sao sempre obrigatorios — `description` e o que o Claude Code usa para indexacao e para decidir qual skill e relevante ao contexto da sessao. O `user_invocable` e obrigatorio e varia por tipo: `false` para skills de referencia (consultadas automaticamente), `true` para slash commands (invocados pelo usuario). Os demais campos (`trigger`, `default-required`) sao opcionais e usados pelo `gen-registry.sh` para gerar a tabela de skills no CLAUDE.md do projeto.
 
 Ao criar uma nova skill de referencia, seguir este checklist:
 
 1. **Arquivo:** `README.md` dentro do diretorio da skill (`skills/{nome}/README.md`)
-2. **Frontmatter:** incluir bloco com `name`, `description`, `trigger`, `default-required`, `user_invocable: false`; logo apos, `<!-- framework-tag: vX.Y.Z framework-file: skills/{nome}/README.md -->`
+2. **Frontmatter:** incluir bloco com `name`, `description`, `user_invocable: false` (obrigatorios); logo apos, `<!-- framework-tag: vX.Y.Z framework-file: skills/{nome}/README.md -->`
 3. **Secoes obrigatorias:** "Quando usar", "Quando NAO usar", "Checklist" (com checkboxes), "Regras"
 4. **Exemplos concretos** antes dos placeholders (regra 9)
 5. **Dependencias:** se a skill depende de outra, documentar no topo (ex: "Rodar apos code-quality")
