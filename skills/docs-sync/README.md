@@ -3,6 +3,7 @@ name: docs-sync
 description: Sincroniza docs, referencias e contagens antes de commit
 trigger: Vai commitar?
 default-required: always
+user_invocable: false
 ---
 <!-- framework-tag: v2.52.0 framework-file: skills/docs-sync/README.md -->
 # Skill: Docs Sync — {NOME_DO_PROJETO}

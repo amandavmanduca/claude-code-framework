@@ -3,6 +3,7 @@ name: ux-review
 description: UX, hierarquia visual, estados de feedback
 trigger: Vai criar/modificar componente visual?
 default-required: recommended
+user_invocable: false
 ---
 <!-- framework-tag: v2.52.0 framework-file: skills/ux-review/README.md -->
 # Skill: UX Review — {NOME_DO_PROJETO}

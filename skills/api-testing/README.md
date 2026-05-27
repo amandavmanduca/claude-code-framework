@@ -3,6 +3,7 @@ name: api-testing
 description: Contratos de API, status codes e integracao
 trigger: Vai validar contratos de API?
 default-required: recommended
+user_invocable: false
 ---
 <!-- framework-tag: v2.52.0 framework-file: skills/api-testing/README.md -->
 # Skill: API Testing

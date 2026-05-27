@@ -3,6 +3,7 @@ name: dba-review
 description: Revisao de schema, queries e migrations
 trigger: Vai mexer em tabelas, migrations ou queries?
 default-required: always
+user_invocable: false
 ---
 <!-- framework-tag: v2.52.0 framework-file: skills/dba-review/README.md -->
 # Skill: DBA Review — {NOME_DO_PROJETO}

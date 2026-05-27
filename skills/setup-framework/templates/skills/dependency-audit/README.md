@@ -3,6 +3,7 @@ name: dependency-audit
 description: Auditoria de dependencias, vulnerabilidades, updates
 trigger: Vai auditar dependencias?
 default-required: recommended
+user_invocable: false
 ---
 <!-- framework-tag: v2.52.0 framework-file: skills/dependency-audit/README.md -->
 # Skill: Dependency Audit

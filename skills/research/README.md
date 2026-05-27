@@ -3,6 +3,7 @@ name: research
 description: Investigacao estruturada antes do planning (6 eixos)
 trigger: Item Grande/Complexo? Domínio novo?
 default-required: if-large
+user_invocable: false
 ---
 <!-- framework-tag: v2.52.0 framework-file: skills/research/README.md -->
 # Skill: Research — Investigação estruturada antes do planning

@@ -3,6 +3,7 @@ name: definition-of-done
 description: Checklist universal + tipo de entrega antes de commit/PR
 trigger: Vai finalizar entrega?
 default-required: always
+user_invocable: false
 ---
 <!-- framework-tag: v2.52.0 framework-file: light:skills/definition-of-done/README.md -->
 <!-- framework-mode: light -->
